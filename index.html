@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filipino Values &amp; NSTP — Civic Dossier Reviewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e1a30;
+    --navy-2:#16274d;
+    --navy-3:#1e3665;
+    --paper:#f3ead9;
+    --paper-2:#eadfc3;
+    --paper-3:#e2d4ae;
+    --gold:#b8863b;
+    --gold-2:#e6bd6b;
+    --red:#9c3b2c;
+    --green:#3f7a5e;
+    --ink:#211d16;
+    --muted:#877d68;
+    --line:#d8c89e;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 550px at 12% -12%, #1c3160 0%, transparent 58%),
+      radial-gradient(1000px 550px at 105% 0%, #1a2c56 0%, transparent 55%),
+      var(--navy);
+    color:var(--paper);
+    font-family:'Manrope', sans-serif;
+    min-height:100vh;
+    padding:0;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:40px 20px 80px;}
+
+  /* ---- Masthead ---- */
+  .seal{
+    width:58px;height:58px;border-radius:50%;
+    border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:10.5px;
+    color:var(--gold-2);letter-spacing:0.5px;text-align:center;line-height:1.2;
+    box-shadow: 0 0 0 4px rgba(201,152,47,0.12);
+    flex-shrink:0;background:radial-gradient(circle at 35% 30%, rgba(232,196,105,0.15), transparent 70%);
+  }
+  .masthead{
+    display:flex;align-items:center;gap:16px;justify-content:space-between;
+    border-bottom:1px solid rgba(232,196,105,0.25);
+    padding-bottom:20px;margin-bottom:6px;
+  }
+  .masthead-left{display:flex;align-items:center;gap:16px;}
+  .masthead .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
+    color:var(--gold-2);margin:0 0 6px;
+  }
+  .masthead h1{
+    font-family:'Fraunces',serif;font-weight:700;font-size:26px;
+    margin:0;line-height:1.15;color:#faf6ea;
+  }
+  .fileno{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7f8bab;
+    text-align:right;letter-spacing:1px;line-height:1.6;flex-shrink:0;
+  }
+
+  /* ---- Folder tabs (topic nav) ---- */
+  .tabbar{display:flex;gap:6px;margin:22px 0 0;}
+  .tab{
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:1px;
+    color:#9aa6c4;background:rgba(255,255,255,0.05);border:1px solid rgba(232,196,105,0.18);
+    border-bottom:none;border-radius:6px 6px 0 0;padding:9px 16px;cursor:pointer;
+    text-transform:uppercase;transition:all .15s ease;
+  }
+  .tab:hover{color:var(--gold-2);}
+  .tab.active{background:var(--paper);color:var(--navy-2);border-color:var(--paper);}
+
+  .card{
+    background:var(--paper);color:var(--ink);
+    border-radius:4px;
+    box-shadow:0 22px 55px rgba(0,0,0,0.38), 0 2px 0 rgba(0,0,0,0.15);
+    position:relative;overflow:hidden;
+    background-image:
+      radial-gradient(rgba(0,0,0,0.025) 1px, transparent 1px);
+    background-size:3px 3px;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:5px;
+    background:repeating-linear-gradient(90deg, var(--gold) 0 14px, transparent 14px 22px);
+    opacity:0.5;
+  }
+
+  /* ---- Screens ---- */
+  .screen{display:none;animation:fade .4s ease;}
+  .screen.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  /* Intro */
+  .intro-body{padding:36px 34px 32px;}
+  .intro-body h2{font-family:'Fraunces',serif;font-size:25px;margin:0 0 12px;font-weight:700;}
+  .intro-body p{font-size:15px;line-height:1.65;color:#3a3327;margin:0 0 14px;}
+  .stat-row{display:flex;gap:14px;margin:22px 0 8px;flex-wrap:wrap;}
+  .stat{
+    flex:1;min-width:120px;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:5px;padding:14px 16px;
+  }
+  .stat .num{font-family:'Fraunces',serif;font-size:27px;font-weight:800;color:var(--navy-2);}
+  .stat .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+
+  .toc{margin:20px 0 24px;padding:16px 18px;background:rgba(184,134,59,0.07);border:1px dashed var(--line);border-radius:5px;}
+  .toc-title{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin:0 0 10px;font-weight:700;}
+  .toc-chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .toc-chip{
+    font-size:12px;font-weight:600;color:var(--navy-2);background:#fff;
+    border:1px solid var(--line);border-radius:20px;padding:5px 12px;
+  }
+
+  button.primary{
+    font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;
+    background:var(--navy-2);color:#f6f1e4;border:none;border-radius:4px;
+    padding:14px 26px;cursor:pointer;letter-spacing:0.2px;
+    transition:transform .12s ease, background .15s ease;
+  }
+  button.primary:hover{background:#22447c;transform:translateY(-1px);}
+  button.primary:active{transform:translateY(0);}
+  button.primary:disabled{opacity:0.35;cursor:default;transform:none;}
+  button.ghost{
+    font-family:'Manrope',sans-serif;font-weight:600;font-size:14px;
+    background:transparent;color:var(--navy-2);border:1.5px solid var(--navy-2);
+    border-radius:4px;padding:12px 22px;cursor:pointer;transition:background .12s;
+  }
+  button.ghost:hover{background:rgba(16,29,51,0.06);}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+
+  /* Flashcards */
+  .fc-topbar{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px;flex-wrap:wrap;gap:8px;}
+  .progresslabel{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--gold-2);letter-spacing:1px;}
+  .filterrow{display:flex;gap:6px;}
+  .filterbtn{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:0.8px;
+    text-transform:uppercase;padding:5px 10px;border-radius:3px;cursor:pointer;
+    background:rgba(255,255,255,0.06);color:#9aa6c4;border:1px solid rgba(232,196,105,0.2);
+  }
+  .filterbtn.active{background:var(--gold-2);color:var(--navy);border-color:var(--gold-2);}
+
+  .progress-track{height:6px;background:rgba(255,255,255,0.12);border-radius:6px;overflow:hidden;margin-bottom:22px;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));width:0%;transition:width .3s ease;}
+
+  .flip-scene{perspective:1700px;height:300px;margin-bottom:20px;position:relative;}
+  .stack-tab{
+    position:absolute;top:8px;left:14px;right:14px;bottom:-8px;
+    background:var(--paper-3);border-radius:4px;z-index:0;
+    box-shadow:0 10px 24px rgba(0,0,0,0.25);
+  }
+  .flip-card{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.7,.3,1);transform-style:preserve-3d;cursor:pointer;z-index:1;}
+  .flip-card.flipped{transform:rotateY(180deg);}
+  .flip-face{
+    position:absolute;inset:0;backface-visibility:hidden;
+    border-radius:4px;padding:30px;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+  }
+  .flip-front{background:var(--paper);color:var(--ink);}
+  .flip-back{background:var(--navy-2);color:#f6f1e4;transform:rotateY(180deg);border:1px solid rgba(232,196,105,0.35);}
+  .face-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .face-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:0.65;}
+  .flip-front .face-tag{color:var(--red);}
+  .flip-back .face-tag{color:var(--gold-2);}
+  .topic-stamp{
+    font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:1px;
+    padding:3px 8px;border-radius:3px;transform:rotate(-3deg);
+  }
+  .topic-stamp.Values{border:1.5px solid var(--red);color:var(--red);}
+  .topic-stamp.NSTP{border:1.5px solid var(--green);color:var(--green);}
+  .flip-back .topic-stamp.Values{border-color:#e08575;color:#e8a89b;}
+  .flip-back .topic-stamp.NSTP{border-color:#7fc2a1;color:#a3d9bd;}
+  .face-text{font-family:'Fraunces',serif;font-size:20px;line-height:1.42;font-weight:600;}
+  .flip-back .face-text{font-family:'Manrope',sans-serif;font-weight:500;font-size:15.5px;line-height:1.55;}
+  .flip-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:auto;padding-top:14px;opacity:.75;}
+  .flip-back .flip-hint{color:#a9b3c9;}
+
+  .fc-controls{display:flex;justify-content:space-between;gap:12px;margin-top:6px;}
+
+  /* Quiz */
+  .quiz-meta{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 8px;}
+  .qtag{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--gold-2);letter-spacing:1.5px;}
+  .qbody{padding:30px 32px 26px;}
+  .qnum{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--red);letter-spacing:1px;margin-bottom:10px;}
+  .qtext{font-family:'Fraunces',serif;font-size:19px;font-weight:600;line-height:1.4;margin:0 0 22px;color:var(--ink);}
+  .opt{
+    display:flex;align-items:flex-start;gap:12px;
+    width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
+    border-radius:5px;padding:13px 16px;margin-bottom:10px;cursor:pointer;
+    font-family:'Manrope',sans-serif;font-size:14.5px;color:var(--ink);line-height:1.45;
+    transition:border-color .12s, background .12s;
+  }
+  .opt:hover:not(.locked){border-color:var(--navy-2);background:#fbf8ef;}
+  .opt .letter{
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;
+    width:22px;height:22px;border-radius:50%;border:1.5px solid #c9bd9a;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+  }
+  .opt.correct{border-color:var(--green);background:#eaf4ee;}
+  .opt.correct .letter{background:var(--green);border-color:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--red);background:#f9ebe8;}
+  .opt.wrong .letter{background:var(--red);border-color:var(--red);color:#fff;}
+  .opt.locked{cursor:default;}
+
+  .explain-box{
+    background:var(--paper-2);border-left:3px solid var(--gold);
+    border-radius:0 4px 4px 0;padding:14px 16px;margin:14px 0 4px;
+    font-size:13.5px;line-height:1.55;color:#3a3327;display:none;
+  }
+  .explain-box.show{display:block;}
+  .explain-box b{color:var(--navy-2);}
+
+  .quiz-footer{display:flex;justify-content:flex-end;padding:0 32px 28px;}
+
+  /* Results */
+  .res-body{padding:36px 34px 32px;position:relative;}
+  .res-head{text-align:center;margin-bottom:28px;position:relative;}
+  .res-score{font-family:'Fraunces',serif;font-size:58px;font-weight:800;color:var(--navy-2);line-height:1;}
+  .res-sub{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:6px;}
+  .res-stamp{
+    position:absolute;top:-6px;right:8px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:13px;
+    letter-spacing:2px;padding:8px 14px;border:3px double;border-radius:4px;transform:rotate(8deg);opacity:0.88;
+  }
+  .res-stamp.pass{color:var(--green);border-color:var(--green);}
+  .res-stamp.review{color:var(--red);border-color:var(--red);}
+  .res-stats{display:flex;gap:14px;margin-bottom:26px;}
+  .res-stats .stat.correct{border-color:#bcd9c8;background:#eaf4ee;}
+  .res-stats .stat.wrong{border-color:#e4c3bc;background:#f9ebe8;}
+  .res-stats .stat .num.g{color:var(--green);}
+  .res-stats .stat .num.r{color:var(--red);}
+
+  .review-item{
+    border:1px solid var(--line);border-radius:5px;padding:16px 18px;margin-bottom:12px;background:#fffdf7;
+  }
+  .review-item .qn{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;}
+  .review-item .qt{font-family:'Fraunces',serif;font-weight:600;font-size:15.5px;margin-bottom:10px;}
+  .review-item .ans-line{font-size:13.5px;margin-bottom:4px;}
+  .review-item .ans-line.you{color:var(--red);}
+  .review-item .ans-line.correctline{color:var(--green);}
+  .review-item .why{font-size:13px;color:#5a533f;margin-top:8px;line-height:1.5;border-top:1px dashed var(--line);padding-top:8px;}
+
+  .missed-heading{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--navy-2);margin:30px 0 14px;
+  }
+  .btnrow{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
+
+  footer.note{text-align:center;font-size:11.5px;color:#7b87a3;margin-top:26px;}
+  @media (max-width:560px){
+    .qbody, .intro-body, .res-body{padding:24px 20px;}
+    .masthead h1{font-size:21px;}
+    .fileno{display:none;}
+    .flip-scene{height:350px;}
+    .tabbar{overflow-x:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="masthead-left">
+      <div>
+        <h1>Understanding Filipino Values &amp; the NSTP</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabbar" id="tabbar" style="display:none;">
+    <div class="tab active" data-screen="screen-intro">Cover</div>
+    <div class="tab" data-screen="screen-fc">Flashcards</div>
+    <div class="tab" data-screen="screen-quiz">Assessment</div>
+    <div class="tab" data-screen="screen-results">Results</div>
+  </div>
+
+  <!-- SCREEN 1: INTRO -->
+  <div id="screen-intro" class="screen active">
+    <div class="card intro-body">
+      <h2>Two-part review, built from your modules</h2>
+      <p>Part one is a 50-card flashcard deck that walks through every lesson in both modules — Filipino values (Personalism, Familialism, Particularism, the bipolar traits, and the underlying obligations) and the National Service Training Program (its legal basis, the three components, coverage rules, and the full S.E.R.V.I.C.E. framework, dimension by dimension).</p>
+      <p>Once you finish the deck, the system moves you straight into a 50-item assessment. Some items have four choices that all sound reasonable — read closely, because only one is precisely correct.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="fcCountStat">--</div><div class="lbl">Flashcards</div></div>
+        <div class="stat"><div class="num">50</div><div class="lbl">Quiz Items</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">Source Modules</div></div>
+      </div>
+      <div class="toc">
+        <p class="toc-title">Everything the deck covers</p>
+        <div class="toc-chips">
+          <span class="toc-chip">Roots of Filipino Values</span>
+          <span class="toc-chip">Personalism</span>
+          <span class="toc-chip">Familialism</span>
+          <span class="toc-chip">Particularism</span>
+          <span class="toc-chip">Underlying Obligations</span>
+          <span class="toc-chip">Bipolar Traits</span>
+          <span class="toc-chip">RA 7722 / CHED</span>
+          <span class="toc-chip">RA 9163 / NSTP Act</span>
+          <span class="toc-chip">ROTC · CWTS · LTS</span>
+          <span class="toc-chip">Coverage &amp; Exemptions</span>
+          <span class="toc-chip">Duration, Units &amp; Fees</span>
+          <span class="toc-chip">S.E.R.V.I.C.E. (all 7 dimensions)</span>
+        </div>
+      </div>
+      <button class="primary" onclick="startFlashcards()">Begin Flashcards →</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: FLASHCARDS -->
+  <div id="screen-fc" class="screen">
+    <div class="fc-topbar">
+      <span class="progresslabel" id="fcProgressLabel">CARD 1 / 1</span>
+      <div class="filterrow">
+        <span class="filterbtn active" data-filter="All" onclick="setFcFilter('All')">All</span>
+        <span class="filterbtn" data-filter="Values" onclick="setFcFilter('Values')">Values</span>
+        <span class="filterbtn" data-filter="NSTP" onclick="setFcFilter('NSTP')">NSTP</span>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="fcProgressFill"></div></div>
+
+    <div class="flip-scene">
+      <div class="stack-tab"></div>
+      <div class="flip-card" id="flipCard" onclick="flipCard()">
+        <div class="flip-face flip-front">
+          <div class="face-top">
+            <span class="face-tag">Term / Prompt</span>
+            <span class="topic-stamp" id="fcFrontStamp">TOPIC</span>
+          </div>
+          <div class="face-text" id="fcFront"></div>
+          <div class="flip-hint">Tap card to reveal answer</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="face-top">
+            <span class="face-tag">Answer</span>
+            <span class="topic-stamp" id="fcBackStamp">TOPIC</span>
+          </div>
+          <div class="face-text" id="fcBack"></div>
+          <div class="flip-hint">Tap card to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-controls">
+      <button class="ghost" id="fcPrevBtn" onclick="fcPrev()">← Previous</button>
+      <button class="primary" id="fcNextBtn" onclick="fcNext()">Next →</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: QUIZ INTRO -->
+  <div id="screen-quizintro" class="screen">
+    <div class="card intro-body">
+      <h2>Flashcards complete. Ready for the assessment?</h2>
+      <p>50 multiple-choice items, one at a time. After you lock in an answer, you'll see immediately whether you were right, plus a short note on why — then move to the next item.</p>
+      <p>At the end, the system tallies how many you got right and wrong, and lists every item you missed with the correct answer, so you know exactly where to review.</p>
+      <button class="primary" onclick="startQuiz()">Start the 50-Item Quiz →</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: QUIZ -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-meta">
+      <span class="qtag" id="quizProgressLabel">ITEM 1 / 50</span>
+      <span class="qtag" id="quizScoreLive">CORRECT SO FAR: 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+
+    <div class="card">
+      <div class="qbody">
+        <div class="qnum" id="qTopic">TOPIC</div>
+        <p class="qtext" id="qText"></p>
+        <div id="qOptions"></div>
+        <div class="explain-box" id="qExplain"></div>
+      </div>
+      <div class="quiz-footer">
+        <button class="primary" id="qNextBtn" onclick="quizNext()" disabled>Next Item →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: RESULTS -->
+  <div id="screen-results" class="screen">
+    <div class="card res-body">
+      <div class="res-head">
+        <div class="res-stamp" id="resStamp"></div>
+        <div class="res-score" id="resScore">0/50</div>
+        <div class="res-sub">Final Score</div>
+      </div>
+      <div class="res-stats">
+        <div class="stat correct"><div class="num g" id="resCorrect">0</div><div class="lbl">Correct</div></div>
+        <div class="stat wrong"><div class="num r" id="resWrong">0</div><div class="lbl">Incorrect</div></div>
+        <div class="stat"><div class="num" id="resPct">0%</div><div class="lbl">Accuracy</div></div>
+      </div>
+      <div id="resMissedWrap"></div>
+      <div class="btnrow">
+        <button class="primary" onclick="restartAll()">Restart from Flashcards</button>
+        <button class="ghost" onclick="retakeQuizOnly()">Retake Quiz Only</button>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+<script>
+/* ============== DATA: 50 FLASHCARDS ============== */
+const flashcards = [
+  // ---- VALUES (24) ----
+  {topic:"Values", front:"What does the word \"value\" come from, and what does it mean?", back:"From the Latin root valere — to be strong and vigorous."},
+  {topic:"Values", front:"How does the module define \"values\"?", back:"Standards, principles, or goals that a society considers desirable and important, giving meaning and direction to human behavior."},
+  {topic:"Values", front:"What cultural blend shaped the Filipino value system?", back:"A mix of Malay and Indonesian ancestry, Spanish and American colonizers, and Chinese and Indian trading partners — blending European Christian values, American democratic pragmatism, and Asian spirituality."},
+  {topic:"Values", front:"What is the ultimate foundation of Philippine society?", back:"The family — it introduces individuals to structure, hierarchy, and a collective honor system where one member's mistake affects the whole family."},
+  {topic:"Values", front:"Name the three pillars of Filipino value-orientation.", back:"Personalism, Familialism, and Particularism."},
+  {topic:"Values", front:"Define Personalism.", back:"Emphasizing interpersonal relations or face-to-face encounters over impersonal systems or procedures."},
+  {topic:"Values", front:"What is the positive side of Personalism called?", back:"Pakikipagkapwa-tao — camaraderie and closeness, creating a deeply empathetic society."},
+  {topic:"Values", front:"What is the negative side of Personalism?", back:"Extreme Personalism — bypassing objective rules for personal connections, frequently leading to graft and corruption."},
+  {topic:"Values", front:"Define Familialism.", back:"Prioritizing the welfare, choices, and interests of the family over the individual or the broader community."},
+  {topic:"Values", front:"What is the positive side of Familialism called?", back:"Family Orientation — a deep feeling of belongingness, rootedness, and basic security for members."},
+  {topic:"Values", front:"What is the negative side of Familialism?", back:"Extreme Family Centeredness — a barrier to national consciousness due to lack of concern for the common good."},
+  {topic:"Values", front:"Define Particularism.", back:"Being strongly tied to family and peer influence, striving to promote one's own family or peer group's interests over the community's interest."},
+  {topic:"Values", front:"What is \"Pakikisama\"?", back:"Smooth interpersonal relations and conformity to group codes of conduct; non-conformity leads to withdrawal of group support."},
+  {topic:"Values", front:"What is the positive side of Particularism called?", back:"Bayanihan and Cooperation — strong localized support systems where friends and relatives are fiercely protected and cared for."},
+  {topic:"Values", front:"What is the negative side of Particularism called?", back:"Kanya-kanya Syndrome — protecting one's inner circle at the expense of justice and others' rights."},
+  {topic:"Values", front:"Name the three underlying cultural obligations behind Filipino traits.", back:"Relational (Pakikipagkapwa), Emotional (Damdamin), and Moral (Karangalan)."},
+  {topic:"Values", front:"What does \"Pakikipagkapwa\" mean as an obligation?", back:"The duty to treat others as fellow human beings and equals."},
+  {topic:"Values", front:"What does \"Damdamin\" mean as an obligation?", back:"Consideration of feelings and emotional harmony in interactions."},
+  {topic:"Values", front:"What does \"Karangalan\" mean as an obligation?", back:"The overarching sense of honor, dignity, and reputation."},
+  {topic:"Values", front:"Describe the \"bipolar nature\" of Filipino values.", back:"Filipino values are ambivalent — like a coin, they can be directed toward positive development or negative stagnation."},
+  {topic:"Values", front:"Joy and Humor (positive) vs. its negative counterpart?", back:"Positive: emotional balance, optimism, capacity to survive. Negative: Lack of Discipline — inefficient work, rule-breaking, casual work ethics."},
+  {topic:"Values", front:"Flexibility & Adaptability (positive) vs. its negative counterpart?", back:"Positive: innovation, productivity, survival. Negative: Passivity & Lack of Initiative — easy resignation to fate, openness to exploitation."},
+  {topic:"Values", front:"Faith and Religiosity (positive) vs. its negative counterpart?", back:"Positive: inner peace, courage, acceptance of tragedy. Negative: Kanya-kanya Syndrome — dampens community spirit and tramples on others' rights."},
+  {topic:"Values", front:"What is \"Ningas Kugon\"?", back:"Starting a task with high enthusiasm but quickly losing interest."},
+
+  // ---- NSTP (26) ----
+  {topic:"NSTP", front:"What did Republic Act No. 7722 (1994) create, and what is it known as?", back:"The Commission on Higher Education (CHED) — RA 7722 is the Higher Education Act of 1994, covering public and private higher-ed institutions and degree-granting post-secondary programs."},
+  {topic:"NSTP", front:"How does RA 7722 (CHED) align with the goals of NSTP?", back:"CHED's core mandate to identify, support, and develop 'centers of excellence' aligns with NSTP's goal of fostering world-class scholarship, active nation-building, and national service."},
+  {topic:"NSTP", front:"What is Republic Act No. 9163?", back:"\"An Act Establishing the National Service Training Program (NSTP) for tertiary level students...\" — the NSTP Act of 2001."},
+  {topic:"NSTP", front:"When was RA 9163 actually enacted, and what did it amend?", back:"Enacted January 2002; it amended the previously mandated Expanded ROTC and Presidential Decree No. 1706."},
+  {topic:"NSTP", front:"What is the core objective of NSTP?", back:"To enhance civic consciousness and defense preparedness in the youth, developing an ethic of service and patriotism while students undergo specialized training."},
+  {topic:"NSTP", front:"Name the three NSTP program components.", back:"ROTC (Reserve Officers' Training Corps), CWTS (Civic Welfare Training Service), and LTS (Literacy Training Service)."},
+  {topic:"NSTP", front:"Under which law is the ROTC component institutionalized?", back:"Sections 38 and 39 of Republic Act No. 7077."},
+  {topic:"NSTP", front:"What is the purpose of ROTC, and what activities does it include?", back:"To motivate, train, organize, and mobilize youth for national defense preparedness — basic military drills, marksmanship, physical conditioning, defense tactics, disaster response, and leadership under military structure."},
+  {topic:"NSTP", front:"What is CWTS, and what does it focus on?", back:"Civic Welfare Training Service — activities improving general welfare and betterment of life for community members, covering health, education, environment, entrepreneurship, safety, recreation, and morals."},
+  {topic:"NSTP", front:"Give examples of CWTS activities.", back:"Community clean-up drives, organizing blood donations, painting public school classrooms, building community vegetable gardens, or feeding programs for malnourished children."},
+  {topic:"NSTP", front:"What is LTS designed to do, and for whom?", back:"Literacy Training Service — trains students to teach literacy and numeracy skills to school children, out-of-school youth, and other underserved groups."},
+  {topic:"NSTP", front:"Give examples of LTS activities.", back:"Weekend reading sessions for public school children, teaching basic arithmetic to out-of-school youth, creating simplified educational flashcards, or volunteering in local ALS centers."},
+  {topic:"NSTP", front:"Who is covered by mandatory NSTP?", back:"All incoming freshmen (male and female) starting SY 2002-2003 in any baccalaureate degree or at least two-year tech-voc/associate course."},
+  {topic:"NSTP", front:"What must State Universities and Colleges (SUCs) offer?", back:"The ROTC component plus at least one other component (CWTS or LTS). Other institutions must offer at least one NSTP component."},
+  {topic:"NSTP", front:"Which institutions are exempted from NSTP?", back:"Philippine Military Academy (PMA), Philippine Merchant Marine Academy (PMMA), Philippine National Police Academy (PNPA), and other similarly specialized SUCs."},
+  {topic:"NSTP", front:"How is NSTP training duration and time commitment structured?", back:"Split across two (2) semesters, with 54 to 90 training hours required per semester."},
+  {topic:"NSTP", front:"How many academic units does NSTP earn per semester?", back:"Three (3) academic units per semester."},
+  {topic:"NSTP", front:"What are the rules on NSTP fees?", back:"Schools are prohibited from collecting fees for NSTP except basic tuition, which must not exceed 50% of the school's standard per-unit charge."},
+  {topic:"NSTP", front:"What does S.E.R.V.I.C.E. stand for, and who is it for?", back:"For CWTS students, community development is structured around Safety & Security, Education, Recreation, Values Formation, Industry & Entrepreneurship, Care for Health, and Environment."},
+  {topic:"NSTP", front:"S.E.R.V.I.C.E. — what is the focus of Safety & Security, with examples?", back:"Disaster preparedness, emergency response training, and community safety measures — e.g. fire/earthquake drills, Basic Life Support & CPR training, setting up community emergency evacuation maps."},
+  {topic:"NSTP", front:"S.E.R.V.I.C.E. — what is the focus of Education, with examples?", back:"Enhancing school and community learning support, materials, and facilities — e.g. literacy booklets for preschoolers, math/science tutorial clinics, supporting local ALS modules."},
+  {topic:"NSTP", front:"S.E.R.V.I.C.E. — what is the focus of Recreation, with examples?", back:"Enriching, positive community activities that build social bonds among youth — e.g. community youth sports fests, cultural workshops, traditional games (Laro ng Lahi), art classes."},
+  {topic:"NSTP", front:"S.E.R.V.I.C.E. — what is the focus of Values Formation, with examples?", back:"Developing youth leaders who are responsible, ethical, and active change agents — e.g. leadership seminars, team-building camps, character-building workshops, citizen advocacy and human rights discussions."},
+  {topic:"NSTP", front:"S.E.R.V.I.C.E. — what is the focus of Industry & Entrepreneurship, with examples?", back:"Programs and vocational activities driving local economic growth — e.g. livelihood training (meat processing, silkscreen printing), workshops on running a sari-sari store or online business."},
+  {topic:"NSTP", front:"S.E.R.V.I.C.E. — what is the focus of Care for Health, with examples?", back:"Providing medical-related knowledge, health education, and basic healthcare outreach — e.g. first-aid training, vaccination drives, hygiene and nutrition assistance, Dengue/Covid prevention materials."},
+  {topic:"NSTP", front:"S.E.R.V.I.C.E. — what is the focus of Environment, with examples?", back:"Environmental preservation, waste management, and ecological stewardship — e.g. coastal or river clean-ups, tree planting and monitoring, community composting and MRF systems."},
+];
+
+/* ============== DATA: 50-ITEM QUIZ ============== */
+const quiz = [
+{topic:"Values", q:"What is the Latin root of the word \"value,\" and what does it mean?", options:["Valorem — to appraise or set a price","Valere — to be strong and vigorous","Validus — to protect or defend","Valuta — worth in currency"], correct:1, explain:"The module traces \"value\" to the Latin root <b>valere</b>, meaning to be strong and vigorous — not to appraisal, protection, or currency, which are plausible-sounding but incorrect roots."},
+{topic:"Values", q:"According to the module, what is the ultimate foundation of Philippine society?", options:["The barangay council","The Catholic Church","The family","The barkada (peer group)"], correct:2, explain:"The slide states the <b>family</b> is the ultimate foundation of Philippine society, introducing structure, hierarchy, and a collective honor system. Church, barangay, and barkada matter, but the module names the family specifically."},
+{topic:"Values", q:"Which three traits make up the pillars of Filipino value-orientation?", options:["Personalism, Familialism, Particularism","Personalism, Collectivism, Nationalism","Familialism, Individualism, Particularism","Personalism, Familialism, Communalism"], correct:0, explain:"The module names exactly <b>Personalism, Familialism, and Particularism</b> as the three pillars — the other options substitute plausible-sounding but unlisted terms."},
+{topic:"Values", q:"Personalism is best defined as:", options:["Prioritizing personal wealth over community welfare","Emphasizing interpersonal relations over impersonal systems or procedures","Valuing individual achievement above family ties","Strict adherence to bureaucratic rules"], correct:1, explain:"Personalism's core definition is the supreme importance of interpersonal or face-to-face relations <b>over impersonal systems or procedures</b> — not wealth, individual achievement, or rule-following (which is the opposite)."},
+{topic:"Values", q:"What is the positive expression of Personalism called?", options:["Utang na Loob","Pakikisama","Pakikipagkapwa-tao","Bayanihan"], correct:2, explain:"The slide specifically labels Personalism's strength as <b>Pakikipagkapwa-tao</b> (camaraderie and closeness). Pakikisama and Bayanihan appear elsewhere, under Particularism."},
+{topic:"Values", q:"A municipal clerk smiles, asks about a student's studies, and personally guides them to the right window. This illustrates:", options:["Extreme Personalism leading to corruption","Familialism's collective honor system","Positive Personalism (Pakikipagkapwa-tao)","Particularism's Kanya-kanya Syndrome"], correct:2, explain:"This is the module's exact positive-example scenario for Personalism, resulting in camaraderie, warmth, and mutual respect — not the negative (corruption) side."},
+{topic:"Values", q:"A department head hires an unqualified applicant because they're a friend's cousin, bypassing hiring rules. This is an example of:", options:["Bayanihan spirit","Extreme Personalism, leading to graft and corruption","Pakikipagkapwa-tao","Kanya-kanya Syndrome"], correct:1, explain:"This is the module's negative-example scenario specifically for Personalism (bypassing objective systems for personal connections). Kanya-kanya Syndrome is the negative label used for Particularism instead, which is the tricky distractor here."},
+{topic:"Values", q:"Familialism, as defined in the module, focuses primarily on:", options:["Individual achievement above all else","Prioritizing family welfare, choices, and interests over the individual or community","Equal distribution of resources to all citizens","Loyalty to one's peer group above family"], correct:1, explain:"Familialism's core definition centers on the <b>family's</b> welfare and choices, not individual achievement, equal distribution, or peer-group loyalty (which describes Particularism)."},
+{topic:"Values", q:"Under Familialism's collective honor system, a mistake by one family member:", options:["Only affects that individual's personal image","Is generally disregarded in Filipino culture","Affects the honor of the entire family, not just the individual","Is resolved only through community mediation"], correct:2, explain:"The module states it is the <b>family's</b> honor, not just the individual's personal image, that is put at stake."},
+{topic:"Values", q:"An older sibling takes a factory job to fund a younger sibling's education instead of going to college immediately. This illustrates:", options:["Kanya-kanya Syndrome", "Extreme Family Centeredness (the negative side)", "Positive Family Orientation — belongingness and security", "Particularism's Bayanihan spirit"], correct:2, explain:"This is the module's stated positive example under Familialism (Family Orientation), yielding a safety net and belongingness — not the negative (extreme centeredness) side, and not Particularism, which involves peers rather than family."},
+{topic:"Values", q:"A politician diverts public road funds to build a private subdivision for relatives, believing family comfort comes before the public. This exemplifies:", options:["Positive Familialism","Extreme Family Centeredness, blocking national consciousness","Extreme Personalism","Pakikipagkapwa-tao"], correct:1, explain:"The module uses this exact scenario as the negative example of Familialism — Extreme Family Centeredness — which blocks concern for the common good."},
+{topic:"Values", q:"Particularism is driven mainly by:", options:["National loyalty and civic duty","Family and peer influence, prioritizing their interests over the community's","Religious devotion","Government policy directives"], correct:1, explain:"Particularism is defined as being strongly tied to <b>family and peer influence</b>, promoting their interests over the broader community's — not national loyalty, religion, or policy."},
+{topic:"Values", q:"\"Pakikisama\" refers to:", options:["A sense of honor and dignity","Smooth interpersonal relations and conformity to group codes of conduct","Collective family decision-making","Charitable giving to strangers"], correct:1, explain:"Pakikisama is defined under Particularism as conformity and smooth interpersonal relations — non-conformity results in withdrawal of group support."},
+{topic:"Values", q:"A barkada skips a party to host a group study session so a struggling friend won't fail. This illustrates:", options:["Kanya-kanya Syndrome","Bayanihan and cooperation (positive Particularism)","Extreme Personalism","Extreme Family Centeredness"], correct:1, explain:"This is the module's positive example of Particularism, yielding loyalty, cooperation, and mutual support — the opposite of the negative Kanya-kanya Syndrome."},
+{topic:"Values", q:"Students stay silent about a classmate cheating so they won't break pakikisama or be labeled a \"snitch.\" This illustrates:", options:["Positive Particularism","Kanya-kanya Syndrome — protecting the inner circle at the expense of justice","Extreme Personalism leading to graft","Positive Familialism"], correct:1, explain:"This is the module's negative example of Particularism — the Kanya-kanya Syndrome, which tramples rules and others' rights to protect one's own circle."},
+{topic:"Values", q:"The three underlying cultural obligations that drive Filipino traits are:", options:["Pakikipagkapwa, Damdamin, Karangalan","Utang na Loob, Hiya, Amor Propio","Bayanihan, Pakikisama, Damayan","Personalism, Familialism, Particularism"], correct:0, explain:"The module names <b>Pakikipagkapwa (relational), Damdamin (emotional), and Karangalan (moral)</b> as the underlying obligations. The other option lists real, related Filipino concepts, but they aren't the ones named in this slide — a classic trap for anyone skimming."},
+{topic:"Values", q:"\"Damdamin,\" as one of the underlying obligations, refers to:", options:["The duty to treat others as equals","Consideration of feelings and emotional harmony in interactions","A sense of honor and reputation","Respect for elders specifically"], correct:1, explain:"Damdamin is the <b>emotional</b> obligation — consideration of feelings and emotional harmony. Treating others as equals is Pakikipagkapwa; honor is Karangalan."},
+{topic:"Values", q:"\"Karangalan,\" as one of the underlying obligations, refers to:", options:["Emotional harmony in relationships","Equal treatment of others as fellow humans","The overarching sense of honor, dignity, and reputation","Financial responsibility to one's family"], correct:2, explain:"Karangalan is defined as the <b>moral</b> obligation — the overarching sense of honor, dignity, and reputation."},
+{topic:"Values", q:"According to the module, Filipino values are best described as:", options:["Universally positive with no drawbacks","Ambivalent or bipolar — able to lead to development or stagnation","Fixed and unchanging across generations","Entirely inherited from Spanish colonization only"], correct:1, explain:"The module explicitly says Filipino values are \"like a coin\" — ambivalent, directed toward either positive development or negative stagnation."},
+{topic:"Values", q:"\"Joy and Humor\" as a Filipino trait leads positively to:", options:["Inefficient work ethics","Emotional balance, optimism, and capacity to survive","Passivity and resignation to fate","Kanya-kanya Syndrome"], correct:1, explain:"Per the bipolar table, Joy and Humor's positive result is emotional balance, optimism, and capacity to survive."},
+{topic:"Values", q:"In the bipolar traits table, the negative counterpart paired with \"Joy and Humor\" is:", options:["Passivity and Lack of Initiative","Lack of Discipline — inefficient work, rule-breaking, casual work ethics","Kanya-kanya Syndrome","Extreme Personalism"], correct:1, explain:"The table specifically pairs Joy and Humor with <b>Lack of Discipline</b>. Passivity is instead paired with Flexibility & Adaptability, which is the tempting-but-wrong distractor here."},
+{topic:"Values", q:"\"Flexibility and Adaptability,\" when it turns negative, results in:", options:["Extreme Family Centeredness","Passivity and Lack of Initiative — easy resignation to fate, openness to exploitation","Lack of Discipline","Kanya-kanya Syndrome"], correct:1, explain:"Per the table, Flexibility & Adaptability's negative pairing is Passivity & Lack of Initiative, not the other listed weaknesses which pair with different strengths."},
+{topic:"Values", q:"\"Faith and Religiosity,\" per the bipolar traits table, is paired with which negative outcome?", options:["Lack of Discipline","Passivity and Lack of Initiative","Kanya-kanya Syndrome, dampening community spirit","Extreme Personalism"], correct:2, explain:"The table explicitly pairs Faith and Religiosity with the Kanya-kanya Syndrome as its negative counterpart, even though Kanya-kanya also appears earlier tied to Particularism — the table gives this specific pairing."},
+{topic:"Values", q:"In the \"Pass the Cabbage\" game, what happens when the music stops?", options:["The game ends immediately with no discussion","The student holding the cabbage peels a layer and reads/discusses the prompt","All students discuss together without reading any prompt","The teacher reads the next scenario aloud"], correct:1, explain:"Per the mechanics, when music stops, the student holding the cabbage peels the outermost layer and answers or briefly discusses the prompt with the class."},
+{topic:"Values", q:"The guide question about Utang na Loob asks students to reflect on why Filipino traits often:", options:["Disappear across generations","Have two sides — beautiful, but also potentially forced","Apply only to rural communities","Are entirely inherited from foreign traders"], correct:1, explain:"The guide question directly asks why Filipino traits (like Utang na Loob) often have two sides — beautiful but also capable of becoming forced."},
+{topic:"Values", q:"In the Application exercise, \"Ningas Kugon\" refers to:", options:["Protecting one's inner circle at others' expense","Starting with high enthusiasm but quickly losing interest","Extreme loyalty to family above all", "Fear of confronting authority"], correct:1, explain:"Ningas Kugon describes starting strong then quickly losing interest — distinct from Kanya-kanya Syndrome, which is about protecting one's circle."},
+{topic:"NSTP", q:"Republic Act No. 7722 (1994) primarily:", options:["Created the National Service Training Program","Created the Commission on Higher Education (CHED)","Established the Reserve Officers' Training Corps","Amended Presidential Decree No. 1706"], correct:1, explain:"RA 7722, the Higher Education Act of 1994, created <b>CHED</b>. NSTP itself came later, under RA 9163."},
+{topic:"NSTP", q:"Republic Act No. 9163 is formally known as:", options:["The Higher Education Act of 1994","\"An Act Establishing the National Service Training Program for tertiary level students...\"","The Civic Welfare Act of 2001","The Philippine Defense Preparedness Act"], correct:1, explain:"RA 9163 is exactly the act establishing NSTP for tertiary-level students, as quoted in the module."},
+{topic:"NSTP", q:"RA 9163, the \"NSTP Act of 2001,\" was actually enacted in:", options:["1994","January 2002","Exactly January 1, 2001","2003"], correct:1, explain:"Despite being called the \"NSTP Act of 2001,\" the module states it was <b>enacted in January 2002</b> — a deliberately tricky detail since the act's name and its enactment date differ."},
+{topic:"NSTP", q:"RA 9163 amended which previously mandated program?", options:["The CHED charter","The Expanded Reserve Officers' Training Corps (ROTC) and PD 1706","The Literacy Training Service","The Civic Welfare Training Service"], correct:1, explain:"The module states RA 9163 amended the previously mandated Expanded ROTC and Presidential Decree No. 1706."},
+{topic:"NSTP", q:"The core objective of NSTP is to:", options:["Generate income for schools","Enhance civic consciousness and defense preparedness among youth","Replace college curricula entirely","Train professional soldiers exclusively"], correct:1, explain:"NSTP's core objective, per the module, is to enhance civic consciousness and defense preparedness, developing an ethic of service and patriotism."},
+{topic:"NSTP", q:"NSTP is divided into how many distinct program components?", options:["Two","Three","Four","Five"], correct:1, explain:"The module states NSTP has exactly <b>three</b> distinct pillars: ROTC, CWTS, and LTS."},
+{topic:"NSTP", q:"The ROTC component is institutionalized under which law?", options:["RA 9163 alone","Sections 38 and 39 of Republic Act No. 7077","RA 7722","PD 1706 alone"], correct:1, explain:"The module specifically cites Sections 38 and 39 of <b>RA 7077</b> as institutionalizing ROTC."},
+{topic:"NSTP", q:"The primary purpose of ROTC is to:", options:["Teach literacy and numeracy skills","Motivate, train, organize, and mobilize youth for national defense preparedness","Improve community sanitation facilities","Fund small business livelihood programs"], correct:1, explain:"ROTC's purpose is specifically military training for national defense preparedness — literacy and livelihood programs belong to LTS and CWTS instead."},
+{topic:"NSTP", q:"CWTS activities are aimed at:", options:["Military drills and marksmanship training","Improving general welfare and betterment of life for community members","Literacy instruction exclusively","National defense mobilization"], correct:1, explain:"CWTS is defined as activities improving general welfare and community betterment — not military training (ROTC) or literacy teaching alone (LTS)."},
+{topic:"NSTP", q:"Which of the following is listed as an example CWTS activity in the module?", options:["Marksmanship training","Teaching basic arithmetic to out-of-school youth","Organizing blood donations and painting public school classrooms","Disaster response simulations under military discipline"], correct:2, explain:"Blood donations and painting classrooms are the module's CWTS examples. Teaching arithmetic to out-of-school youth is listed under LTS instead — a close, tricky distractor."},
+{topic:"NSTP", q:"The Literacy Training Service (LTS) trains students to:", options:["Conduct military drills","Teach literacy and numeracy skills","Build community vegetable gardens","Run blood donation drives"], correct:1, explain:"LTS is defined as a program training students to teach literacy and numeracy skills — the other options are ROTC or CWTS activities."},
+{topic:"NSTP", q:"LTS primarily targets:", options:["Senior citizens exclusively","School children, out-of-school youth, and other underserved segments of society","Government employees","Military reservists"], correct:1, explain:"The module names school children, out-of-school youth, and other underserved segments as LTS's target audience."},
+{topic:"NSTP", q:"Under RA 9163, mandatory NSTP coverage applies to:", options:["All graduating seniors only","All incoming freshmen (male and female) starting SY 2002–2003 in baccalaureate or at least two-year tech-voc/associate courses","Only male students, per the old ROTC law","Postgraduate students only"], correct:1, explain:"Mandatory coverage is for incoming freshmen, both male and female, starting SY 2002-2003, in the specified course types — not just seniors, males only, or postgraduates."},
+{topic:"NSTP", q:"State Universities and Colleges (SUCs) are required to offer:", options:["Only CWTS","Only LTS","The ROTC component plus at least one other component (CWTS or LTS)","All three components with no exceptions"], correct:2, explain:"SUCs specifically must offer ROTC <b>and</b> at least one other component — not just one component, and not necessarily all three."},
+{topic:"NSTP", q:"Which of the following is NOT listed among institutions exempted from the NSTP law?", options:["Philippine Military Academy","Philippine Merchant Marine Academy","Philippine National Police Academy","Philippine Normal University"], correct:3, explain:"The module lists PMA, PMMA, PNPA, and other similarly specialized SUCs as exempted. Philippine Normal University sounds similar but is not on this list."},
+{topic:"NSTP", q:"NSTP training is split across how many semesters?", options:["One","Two","Three","Four"], correct:1, explain:"The module states duration is split across <b>two</b> semesters."},
+{topic:"NSTP", q:"The required time commitment per semester for NSTP is:", options:["30 to 50 hours","54 to 90 hours","100 to 120 hours","20 to 40 hours"], correct:1, explain:"The module specifies a time commitment of 54 to 90 training hours per semester."},
+{topic:"NSTP", q:"NSTP earns how many academic units per semester?", options:["One","Two","Three","Four"], correct:2, explain:"The module states NSTP earns three (3) academic units per semester."},
+{topic:"NSTP", q:"Regarding NSTP fees, schools are:", options:["Allowed to charge unlimited fees for training materials","Prohibited from collecting fees except basic tuition, capped at 50% of the school's standard per-unit charge","Required to provide NSTP entirely free with zero charges","Allowed to charge up to 100% of standard per-unit tuition"], correct:1, explain:"Schools may only collect basic tuition fees for NSTP, and that fee must not exceed <b>50%</b> of the school's standard charge per academic unit."},
+{topic:"NSTP", q:"For CWTS students, community development programs are structured around the acronym:", options:["C.A.R.E.S.","S.E.R.V.I.C.E.","H.E.L.P.S.","B.A.Y.A.N."], correct:1, explain:"The module explicitly structures CWTS community development around S.E.R.V.I.C.E."},
+{topic:"NSTP", q:"Under S.E.R.V.I.C.E., \"Setting up community emergency evacuation maps\" belongs to which dimension?", options:["Education","Environment","Safety & Security","Care for Health"], correct:2, explain:"Evacuation maps are listed as an example under Safety & Security, whose focus is disaster preparedness and emergency response."},
+{topic:"NSTP", q:"\"Supporting local Alternative Learning System (ALS) modules\" is an example activity under which S.E.R.V.I.C.E. dimension?", options:["Values Formation","Education","Recreation","Industry & Entrepreneurship"], correct:1, explain:"ALS module support is listed under Education, which focuses on enhancing school and community learning support."},
+{topic:"NSTP", q:"\"Facilitating cultural workshops, traditional games (Laro ng Lahi), or art classes\" falls under:", options:["Recreation","Values Formation","Education","Care for Health"], correct:0, explain:"These activities are listed under Recreation, which focuses on enriching community activities that build social bonds."},
+{topic:"NSTP", q:"\"Workshops on how to establish and manage a small sari-sari store or online business\" belongs to which dimension?", options:["Care for Health","Industry & Entrepreneurship","Environment","Safety & Security"], correct:1, explain:"This is listed under Industry & Entrepreneurship, which drives local economic growth through vocational programs."},
+];
+
+/* ============== STATE ============== */
+let fcDeck = flashcards.slice();
+let fcFilter = "All";
+let fcIndex = 0, fcFlipped = false;
+let quizIndex = 0, quizAnswers = [], quizScore = 0, quizLocked = false;
+
+document.getElementById('fcCountStat').textContent = flashcards.length;
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.screen===id || (id==='screen-quizintro' && t.dataset.screen==='screen-quiz')));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    const target = t.dataset.screen;
+    if(target==='screen-fc' && fcDeck.length===0) return;
+    if(target==='screen-quiz' && quizAnswers.length===0 && quizIndex===0 && document.getElementById('screen-quiz').classList.contains('active')===false){
+      // allow jump only if already started elsewhere; otherwise just show intro/current
+    }
+    showScreen(target);
+  });
+});
+
+/* ---------- Flashcards ---------- */
+function setFcFilter(f){
+  fcFilter = f;
+  document.querySelectorAll('.filterbtn').forEach(b=>b.classList.toggle('active', b.dataset.filter===f));
+  fcDeck = (f === "All") ? flashcards.slice() : flashcards.filter(c=>c.topic===f);
+  fcIndex = 0;
+  renderFlashcard();
+}
+function startFlashcards(){
+  document.getElementById('tabbar').style.display = 'flex';
+  fcFilter = "All";
+  fcDeck = flashcards.slice();
+  fcIndex = 0; fcFlipped = false;
+  renderFlashcard();
+  showScreen('screen-fc');
+}
+function renderFlashcard(){
+  const c = fcDeck[fcIndex];
+  document.getElementById('fcFront').textContent = c.front;
+  document.getElementById('fcBack').textContent = c.back;
+  document.getElementById('fcProgressLabel').textContent = `CARD ${fcIndex+1} / ${fcDeck.length}`;
+  document.getElementById('fcFrontStamp').textContent = c.topic.toUpperCase();
+  document.getElementById('fcFrontStamp').className = 'topic-stamp ' + c.topic;
+  document.getElementById('fcBackStamp').textContent = c.topic.toUpperCase();
+  document.getElementById('fcBackStamp').className = 'topic-stamp ' + c.topic;
+  document.getElementById('fcProgressFill').style.width = ((fcIndex)/(fcDeck.length-1||1)*100)+'%';
+  const card = document.getElementById('flipCard');
+  card.classList.remove('flipped');
+  fcFlipped = false;
+  document.getElementById('fcPrevBtn').disabled = fcIndex===0;
+  document.getElementById('fcPrevBtn').style.opacity = fcIndex===0 ? 0.4 : 1;
+  document.getElementById('fcNextBtn').textContent = (fcIndex === fcDeck.length-1) ? 'Finish Deck →' : 'Next →';
+}
+function flipCard(){
+  fcFlipped = !fcFlipped;
+  document.getElementById('flipCard').classList.toggle('flipped', fcFlipped);
+}
+function fcNext(){
+  if(fcIndex < fcDeck.length-1){
+    fcIndex++; renderFlashcard();
+  } else {
+    showScreen('screen-quizintro');
+  }
+}
+function fcPrev(){
+  if(fcIndex>0){ fcIndex--; renderFlashcard(); }
+}
+
+/* ---------- Quiz ---------- */
+function startQuiz(){
+  quizIndex = 0; quizScore = 0; quizAnswers = [];
+  renderQuizQuestion();
+  showScreen('screen-quiz');
+}
+function retakeQuizOnly(){ startQuiz(); }
+
+function renderQuizQuestion(){
+  quizLocked = false;
+  const item = quiz[quizIndex];
+  document.getElementById('quizProgressLabel').textContent = `ITEM ${quizIndex+1} / ${quiz.length}`;
+  document.getElementById('quizScoreLive').textContent = `CORRECT SO FAR: ${quizScore}`;
+  document.getElementById('quizProgressFill').style.width = (quizIndex/quiz.length*100)+'%';
+  document.getElementById('qTopic').textContent = item.topic.toUpperCase() + ' — ITEM ' + (quizIndex+1);
+  document.getElementById('qText').textContent = item.q;
+
+  const optWrap = document.getElementById('qOptions');
+  optWrap.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  item.options.forEach((opt, i)=>{
+    const btn = document.createElement('div');
+    btn.className = 'opt';
+    btn.innerHTML = `<span class="letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = ()=>selectAnswer(i);
+    optWrap.appendChild(btn);
+  });
+
+  document.getElementById('qExplain').classList.remove('show');
+  document.getElementById('qExplain').innerHTML = '';
+  document.getElementById('qNextBtn').disabled = true;
+  document.getElementById('qNextBtn').textContent = (quizIndex === quiz.length-1) ? 'See Results →' : 'Next Item →';
+}
+
+function selectAnswer(i){
+  if(quizLocked) return;
+  quizLocked = true;
+  const item = quiz[quizIndex];
+  const opts = document.querySelectorAll('#qOptions .opt');
+  opts.forEach((el, idx)=>{
+    el.classList.add('locked');
+    if(idx === item.correct) el.classList.add('correct');
+    if(idx === i && i !== item.correct) el.classList.add('wrong');
+  });
+  const isCorrect = (i === item.correct);
+  if(isCorrect) quizScore++;
+  quizAnswers.push({q:item.q, topic:item.topic, chosen:i, correct:item.correct, options:item.options, isCorrect:isCorrect, explain:item.explain});
+
+  const exp = document.getElementById('qExplain');
+  exp.innerHTML = (isCorrect ? '<b>Correct.</b> ' : '<b>Not quite.</b> ') + item.explain;
+  exp.classList.add('show');
+
+  document.getElementById('quizScoreLive').textContent = `CORRECT SO FAR: ${quizScore}`;
+  document.getElementById('qNextBtn').disabled = false;
+}
+
+function quizNext(){
+  if(quizIndex < quiz.length-1){
+    quizIndex++; renderQuizQuestion();
+  } else {
+    showResults();
+  }
+}
+
+/* ---------- Results ---------- */
+function showResults(){
+  const total = quiz.length;
+  const correctCount = quizScore;
+  const wrongCount = total - correctCount;
+  const pct = Math.round((correctCount/total)*100);
+
+  document.getElementById('resScore').textContent = `${correctCount}/${total}`;
+  document.getElementById('resCorrect').textContent = correctCount;
+  document.getElementById('resWrong').textContent = wrongCount;
+  document.getElementById('resPct').textContent = pct + '%';
+
+  const stamp = document.getElementById('resStamp');
+  if(pct >= 75){
+    stamp.textContent = 'PASSED';
+    stamp.className = 'res-stamp pass';
+  } else {
+    stamp.textContent = 'REVIEW';
+    stamp.className = 'res-stamp review';
+  }
+
+  const missed = quizAnswers.filter(a=>!a.isCorrect);
+  const wrap = document.getElementById('resMissedWrap');
+  const letters = ['A','B','C','D'];
+  if(missed.length === 0){
+    wrap.innerHTML = '<p style="text-align:center;color:#3f7a5e;font-weight:700;font-family:Fraunces,serif;font-size:16px;">Perfect score — every item correct. No misses to review.</p>';
+  } else {
+    let html = `<div class="missed-heading">Where you missed it — ${missed.length} item(s)</div>`;
+    missed.forEach((m, idx)=>{
+      html += `<div class="review-item">
+        <div class="qn">${m.topic.toUpperCase()} · MISSED ITEM ${idx+1}</div>
+        <div class="qt">${m.q}</div>
+        <div class="ans-line you">Your answer: ${letters[m.chosen]}. ${m.options[m.chosen]}</div>
+        <div class="ans-line correctline">Correct answer: ${letters[m.correct]}. ${m.options[m.correct]}</div>
+        <div class="why">${m.explain}</div>
+      </div>`;
+    });
+    wrap.innerHTML = html;
+  }
+  showScreen('screen-results');
+}
+
+function restartAll(){
+  fcFilter = "All";
+  fcDeck = flashcards.slice();
+  fcIndex = 0; fcFlipped = false;
+  document.querySelectorAll('.filterbtn').forEach(b=>b.classList.toggle('active', b.dataset.filter==='All'));
+  showScreen('screen-intro');
+}
+</script>
+</body>
+</html>
